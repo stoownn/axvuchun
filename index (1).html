@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>AXV — Bilim maydoni</title>
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#151f31;--line:#26344a;--text:#edf3ff;--muted:#9aa9bf;--blue:#69b7ff;--purple:#a78bfa;--green:#57d6a1;--red:#ff7888}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#18233b 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#201a3a 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}.wrap{width:min(1040px,calc(100% - 32px));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#6bbcff,#a78bfa);display:grid;place-items:center;color:#08111f;font-weight:900;font-size:18px;box-shadow:0 8px 28px #7c8dff35}
+.brand strong{display:block;font-size:16px;letter-spacing:.3px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1.4px}
+.tag{border:1px solid #ffffff18;color:#b8c7dc;border-radius:30px;padding:8px 13px;font-size:12px}
+main{padding:52px 0 70px}.hero{text-align:center;max-width:720px;margin:0 auto 32px}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #6bbcff35;background:#6bbcff0d;color:#9ed2ff;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:650;letter-spacing:.5px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.06;letter-spacing:-2px;margin:20px 0 14px}h1 span{background:linear-gradient(90deg,#80c8ff,#b5a0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:15px;line-height:1.75;margin:0 auto;max-width:580px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:650px;margin:28px auto 0}.stat{padding:15px;background:#ffffff08;border:1px solid #ffffff10;border-radius:15px}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+.card{max-width:760px;margin:0 auto;background:linear-gradient(145deg,#141e30ed,#101827f2);border:1px solid #ffffff17;border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 24px 80px #0005}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:24px}.card-top h2{font-size:18px;margin:0}.pill{font-size:11px;color:#b9c8dc;background:#ffffff0b;border:1px solid #ffffff12;padding:7px 10px;border-radius:30px}
+.field-label{font-size:12px;color:#b6c5d9;display:block;margin-bottom:9px}.name-input{width:100%;padding:15px 16px;background:#0b1220;border:1px solid #30415b;border-radius:12px;color:white;outline:none;transition:.2s}.name-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #69b7ff18}.hint{font-size:11px;color:#8192aa;margin:9px 0 22px}
+.primary{width:100%;border:0;border-radius:12px;padding:15px 18px;color:#08111e;font-weight:800;background:linear-gradient(100deg,#78c8ff,#b5a0ff);cursor:pointer;transition:.2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.06)}.primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.secondary{background:#ffffff0a;border:1px solid #ffffff1b;color:#dce8f8;border-radius:11px;padding:11px 15px;cursor:pointer}
+.note{font-size:11px;color:#8293aa;text-align:center;margin:15px 0 0;line-height:1.6}
+.hidden{display:none!important}
+.quiz-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}.who{font-size:13px;color:#b7c6da}.who b{color:white}.counter{font-size:12px;color:#b9c8dc}
+.progress{height:7px;background:#263247;border-radius:20px;overflow:hidden;margin-bottom:26px}.progress-in{height:100%;width:0;background:linear-gradient(90deg,#68c2ff,#ae94ff);border-radius:20px;transition:width .3s}
+.category{font-size:11px;color:#9ecfff;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}.question{font-size:clamp(19px,3vw,25px);line-height:1.45;margin:0 0 23px;letter-spacing:-.4px}
+.answers{display:grid;gap:11px}.answer{width:100%;text-align:left;display:flex;align-items:center;gap:13px;padding:14px 15px;border-radius:13px;background:#0c1422;border:1px solid #2a3a52;color:#dce7f7;cursor:pointer;transition:.16s}.answer:hover:not(:disabled){border-color:#6bbcff;transform:translateY(-1px);background:#132035}.letter{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border-radius:9px;background:#ffffff0c;color:#9fb2cb;font-size:12px;font-weight:800}.answer.correct{border-color:#57d6a1;background:#153126}.answer.correct .letter{background:#57d6a1;color:#071b13}.answer.wrong{border-color:#ff7888;background:#351d29}.answer.wrong .letter{background:#ff7888;color:#210b10}.answer:disabled{cursor:default}
+.feedback{margin-top:14px;font-size:13px;min-height:20px;color:var(--muted)}.quiz-actions{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}.next{min-width:145px;width:auto;padding:12px 20px}
+.result{text-align:center}.result-icon{width:72px;height:72px;border-radius:23px;background:#57d6a11c;border:1px solid #57d6a14a;display:grid;place-items:center;font-size:30px;margin:0 auto 18px}.result h2{font-size:29px;margin:0 0 8px}.result p{color:var(--muted);line-height:1.6}.score{font-size:56px;font-weight:850;letter-spacing:-2px;margin:20px 0 4px;background:linear-gradient(90deg,#80c8ff,#b5a0ff);-webkit-background-clip:text;background-clip:text;color:transparent}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}.result-box{background:#ffffff08;border:1px solid #ffffff12;border-radius:13px;padding:14px 8px}.result-box b{display:block;font-size:20px}.result-box span{font-size:11px;color:var(--muted)}
+footer{text-align:center;color:#65758d;font-size:11px;padding:0 0 28px}.footer-line{height:1px;background:#ffffff10;margin-bottom:20px}
+@media(max-width:560px){header{height:70px}.tag{font-size:10px;padding:7px 9px}.brand strong{font-size:14px}.brand small{font-size:9px}main{padding-top:35px}.stats{gap:7px}.stat{padding:12px 5px}.stat b{font-size:19px}.stat span{font-size:10px}.card{border-radius:19px}.quiz-actions{align-items:stretch}.quiz-actions .secondary{padding:10px}.next{min-width:120px}.result-grid{gap:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">AXV</div><div><strong>Al-Xorazmiy Vorislari</strong><small>BILIM • IZLANISH • KELAJAK</small></div></div>
+ <div class="tag">IT PARK bilan hamkorlik ruhida</div>
+</header>
+<main>
+ <section class="hero">
+  <div class="eyebrow"><span class="dot"></span> BILIMINGIZNI SINAB KO‘RING</div>
+  <h1>Bilim — eng katta <span>kuch.</span></h1>
+  <p>Har bir savol yangi imkoniyat. Mantiq, matematika, informatika va umumiy bilimlar bo‘yicha o‘z salohiyatingizni sinab ko‘ring.</p>
+  <div class="stats">
+   <div class="stat"><b>100</b><span>SAVOLLAR BAZASI</span></div>
+   <div class="stat"><b>25</b><span>BITTA TESTDA</span></div>
+   <div class="stat"><b>∞</b><span>IMKONIYAT</span></div>
+  </div>
+ </section>
+ <section class="card" id="start">
+  <div class="card-top"><h2>Testni boshlash</h2><span class="pill">Yangi sinov</span></div>
+  <label class="field-label" for="studentName">Ism va familiyangiz</label>
+  <input class="name-input" id="studentName" maxlength="40" placeholder="Masalan: Ali Valiyev" autocomplete="name">
+  <p class="hint">Sizga 100 ta savol ichidan tasodifiy 25 tasi tanlanadi. Test taxminan 10–15 daqiqa davom etadi.</p>
+  <button class="primary" id="startBtn">Testni boshlash <span aria-hidden="true">→</span></button>
+  <p class="note">Savollar har kuni yangilanadi. Bir kunda qayta urinishda ham oldingi savollar takrorlanmasligi uchun imkon qadar yangi savollar tanlanadi.</p>
+ </section>
+ <section class="card hidden" id="quiz">
+  <div class="quiz-head"><div class="who">Ishtirokchi: <b id="playerName"></b></div><div class="counter" id="counter">1 / 25</div></div>
+  <div class="progress"><div class="progress-in" id="progress"></div></div>
+  <div class="category" id="category"></div>
+  <h2 class="question" id="question"></h2>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="quiz-actions"><button class="secondary" id="quitBtn">Testdan chiqish</button><button class="primary next" id="nextBtn" disabled>Keyingi savol →</button></div>
+ </section>
+ <section class="card hidden result" id="result">
+  <div class="result-icon">✦</div><h2>Test yakunlandi!</h2><p id="resultGreeting"></p>
+  <div class="score" id="score">0%</div><div style="color:#9aabc2;font-size:12px">UMUMIY NATIJA</div>
+  <div class="result-grid">
+   <div class="result-box"><b id="correctCount">0</b><span>To‘g‘ri</span></div>
+   <div class="result-box"><b id="wrongCount">0</b><span>Noto‘g‘ri</span></div>
+   <div class="result-box"><b>25</b><span>Jami savol</span></div>
+  </div>
+  <p id="resultMessage"></p>
+  <button class="primary" id="againBtn">Yana test ishlash</button>
+  <p class="note">Natija ushbu qurilmada saqlanmaydi va rasmiy reyting hisoblanmaydi.</p>
+ </section>
+</main>
+<footer><div class="footer-line"></div>© 2026 AXV — Al-Xorazmiy Vorislari. Bilim sari dadil qadam!</footer>
+</div>
+<script>
+const BANK = [
+{c:"Informatika",q:"Kompyuterning asosiy hisoblash qurilmasi qaysi?",a:["Protsessor","Monitor","Klaviatura","Printer"],k:0},
+{c:"Informatika",q:"Internetdagi sahifalarni ochish uchun qaysi dastur ishlatiladi?",a:["Brauzer","Kalkulyator","Paint","Bloknot"],k:0},
+{c:"Informatika",q:"HTML asosan nima uchun ishlatiladi?",a:["Veb-sahifa tuzilishini yaratish","Rasm chizish","Video montaj","Antivirus tekshiruvi"],k:0},
+{c:"Informatika",q:"CSS ning vazifasi nima?",a:["Veb-sahifani bezash","Ma'lumotni chop etish","Kompyuterni o‘chirish","Faylni siqish"],k:0},
+{c:"Informatika",q:"1 bayt necha bitdan iborat?",a:["8 bit","4 bit","16 bit"," tes 2 bit"],k:0},
+{c:"Informatika",q:"Quyidagilardan qaysi biri dasturlash tili?",a:["Python","Windows","Google","YouTube"],k:0},
+{c:"Informatika",q:"Kompyuterda ma'lumotlarni uzoq muddat saqlash qurilmasi qaysi?",a:["SSD yoki HDD","RAM","Protsessor","Sichqoncha"],k:0},
+{c:"Informatika",q:"Algoritm nima?",a:["Masalani yechish uchun aniq qadamlar ketma-ketligi","Kompyuter ekrani","Internet tarmog‘i","Matn turi"],k:0},
+{c:"Informatika",q:"Elektron jadval bilan ishlash dasturini toping.",a:["Microsoft Excel","Paint","Notepad","VLC"],k:0},
+{c:"Informatika",q:"Kompyuter virusidan himoyalash dasturi nima deb ataladi?",a:["Antivirus","Arxivator","Brauzer","Drayver"],k:0},
+{c:"Informatika",q:"Python dasturida matnni ekranga chiqarish buyrug‘i qaysi?",a:["print()","input()","if()","for()"],k:0},
+{c:"Informatika",q:"URL nimani anglatadi?",a:["Internetdagi manzil","Kompyuter modeli","Dasturlash xatosi","Rasm formati"],k:0},
+{c:"Informatika",q:"Kuchli parol qanday bo‘lishi kerak?",a:["Harflar, raqamlar va belgilar aralashmasi","Faqat ism","123456","Tug‘ilgan sana"],k:0},
+{c:"Informatika",q:"RAM qanday xotira?",a:["Tezkor xotira","Doimiy tashqi xotira","Faqat video xotira","Optik disk"],k:0},
+{c:"Informatika",q:"Git ko‘pincha nima uchun ishlatiladi?",a:["Kod versiyalarini boshqarish","Rasm tahrirlash","Musiqa tinglash","Matn tarjima qilish"],k:0},
+{c:"Informatika",q:"Sun'iy intellekt nimani anglatadi?",a:["Ayrim vazifalarda inson aqliga xos jarayonlarni bajaruvchi tizimlar","Faqat robotning tashqi ko‘rinishi","Internet kabeli","Kompyuter ekrani"],k:0},
+{c:"Informatika",q:"Fayl nomidagi .jpg kengaytmasi odatda nimani bildiradi?",a:["Rasm fayli","Audio fayl","Dastur fayli","Jadval fayli"],k:0},
+{c:"Informatika",q:"Wi-Fi nima?",a:["Simsiz tarmoq texnologiyasi","Kompyuter protsessori","Matn muharriri","Xotira turi"],k:0},
+{c:"Informatika",q:"Dasturdagi xatoni topish va tuzatish jarayoni nima deyiladi?",a:["Debugging","Downloading","Formatting","Streaming"],k:0},
+{c:"Informatika",q:"Qaysi biri operatsion tizim hisoblanadi?",a:["Linux","HTML","Google Chrome","Python"],k:0},
+{c:"Matematika",q:"12 × 8 nechaga teng?",a:["96","88","108","86"],k:0},
+{c:"Matematika",q:"144 ning kvadrat ildizi nechaga teng?",a:["12","14","10","16"],k:0},
+{c:"Matematika",q:"200 ning 25 foizi qancha?",a:["50","25","75","100"],k:0},
+{c:"Matematika",q:"3, 6, 9, 12 ketma-ketligining keyingi soni qaysi?",a:["15","14","16","18"],k:0},
+{c:"Matematika",q:"Bir soat necha daqiqa?",a:["60","100","30","90"],k:0},
+{c:"Matematika",q:"7 ning kvadrati nechaga teng?",a:["49","14","42","56"],k:0},
+{c:"Matematika",q:"1 kilometr necha metr?",a:["1000","100","10","10000"],k:0},
+{c:"Matematika",q:"Agar x + 5 = 12 bo‘lsa, x nechaga teng?",a:["7","5","17","6"],k:0},
+{c:"Matematika",q:"Uchburchak ichki burchaklari yig‘indisi necha gradus?",a:["180°","90°","360°","270°"],k:0},
+{c:"Matematika",q:"Eng kichik tub son qaysi?",a:["2","1","3","0"],k:0},
+{c:"Matematika",q:"15 ning 20 foizi qancha?",a:["3","2","5","4"],k:0},
+{c:"Matematika",q:"9 × 9 nechaga teng?",a:["81","72","99","90"],k:0},
+{c:"Matematika",q:"Yarim soat necha daqiqa?",a:["30","20","45","60"],k:0},
+{c:"Matematika",q:"Perimetri 20 sm bo‘lgan kvadratning bir tomoni necha sm?",a:["5","4","10","6"],k:0},
+{c:"Matematika",q:"2 ning 5-darajasi nechaga teng?",a:["32","16","25","10"],k:0},
+{c:"Matematika",q:"0,5 kasrini foizda ifodalang.",a:["50%","5%","25%","75%"],k:0},
+{c:"Matematika",q:"1000 − 375 nechaga teng?",a:["625","635","675","525"],k:0},
+{c:"Matematika",q:"To‘g‘ri burchak necha gradus?",a:["90°","45°","180°","360°"],k:0},
+{c:"Matematika",q:"5 ta daftar 25 000 so‘m bo‘lsa, bittasi qancha turadi?",a:["5 000 so‘m","10 000 so‘m","2 500 so‘m","4 000 so‘m"],k:0},
+{c:"Matematika",q:"1/4 kasrining o‘nli ko‘rinishi qaysi?",a:["0,25","0,4","0,5","0,75"],k:0},
+{c:"Mantiq",q:"Barcha atirgullar gul. Demak, atirgul nima?",a:["Gul","Daraxt","Meva","Sabzavot"],k:0},
+{c:"Mantiq",q:"Dushanbadan keyin qaysi kun keladi?",a:["Seshanba","Yakshanba","Chorshanba","Juma"],k:0},
+{c:"Mantiq",q:"2 ta ota va 2 ta o‘g‘il 3 ta olmani bittadan oldi. Bu qanday mumkin?",a:["Bobo, ota va o‘g‘il bo‘lgan","Bitta olma bo‘lingan","Kimdir olma olmadi","Bu mumkin emas"],k:0},
+{c:"Mantiq",q:"Ketma-ketlikni davom ettiring: 1, 2, 4, 8, ...",a:["16","12","10","14"],k:0},
+{c:"Mantiq",q:"Qaysi biri boshqalardan farq qiladi: olma, nok, sabzi, uzum?",a:["Sabzi","Olma","Nok","Uzum"],k:0},
+{c:"Mantiq",q:"Bir haftada necha kun bor?",a:["7","5","6","8"],k:0},
+{c:"Mantiq",q:"Agar bugun payshanba bo‘lsa, ertaga qaysi kun?",a:["Juma","Chorshanba","Shanba","Yakshanba"],k:0},
+{c:"Mantiq",q:"3 ta mushuk 3 ta sichqonni 3 daqiqada tutsa, 1 mushuk 1 sichqonni qancha vaqtda tutadi?",a:["3 daqiqada","1 daqiqada","9 daqiqada","6 daqiqada"],k:0},
+{c:"Mantiq",q:"Qaysi son juft: 13, 17, 22, 25?",a:["22","13","17","25"],k:0},
+{c:"Mantiq",q:"Bir kilogramm paxta og‘irmi yoki bir kilogramm temir?",a:["Ikkalasi teng","Temir","Paxta","Aniqlab bo‘lmaydi"],k:0},
+{c:"Mantiq",q:"Ketma-ketlik: 5, 10, 15, 20, ...",a:["25","22","30","24"],k:0},
+{c:"Mantiq",q:"Xonada 4 burchak bor. Har burchakda bittadan mushuk o‘tiribdi. Jami nechta mushuk?",a:["4","8","12","16"],k:0},
+{c:"Mantiq",q:"Qaysi oyda 28 kun bor?",a:["Barcha oylarda","Faqat fevralda","Yanvarda","Dekabrda"],k:0},
+{c:"Mantiq",q:"Agar 5 ta shamdan 2 tasi o‘chirilsa, nechta sham qoladi?",a:["5 ta","3 ta","2 ta","7 ta"],k:0},
+{c:"Mantiq",q:"Soat 3:00 bo‘lsa, soat mili qaysi raqamda turadi?",a:["3","12","6","9"],k:0},
+{c:"Mantiq",q:"Qaysi son 3 ga bo‘linadi: 14, 21, 25, 28?",a:["21","14","25","28"],k:0},
+{c:"Mantiq",q:"Ali Validdan baland, Vali esa Sardordan baland. Eng past bo‘yi kimda?",a:["Sardorda","Alida","Validа","Aniqlab bo‘lmaydi"],k:0},
+{c:"Mantiq",q:"Bir daraxtda 10 ta qush bor edi. 2 tasi uchib ketdi. Nechtasi qoldi?",a:["8","10","2","12"],k:0},
+{c:"Mantiq",q:"Ketma-ketlikni toping: 100, 90, 80, 70, ...",a:["60","65","50","75"],k:0},
+{c:"Mantiq",q:"Qaysi shaklning 3 ta tomoni bor?",a:["Uchburchak","Kvadrat","Doira","To‘g‘ri to‘rtburchak"],k:0},
+{c:"Umumiy bilim",q:"O‘zbekistonning poytaxti qaysi shahar?",a:["Toshkent","Samarqand","Buxoro","Xiva"],k:0},
+{c:"Umumiy bilim",q:"O‘zbekiston davlat tili qaysi?",a:["O‘zbek tili","Rus tili","Ingliz tili","Tojik tili"],k:0},
+{c:"Umumiy bilim",q:"Bir yilda necha oy bor?",a:["12","10","11","13"],k:0},
+{c:"Umumiy bilim",q:"Quyosh qaysi tomondan chiqadi?",a:["Sharq","G‘arb","Shimol","Janub"],k:0},
+{c:"Umumiy bilim",q:"Yerning tabiiy yo‘ldoshi nima?",a:["Oy","Mars","Quyosh","Venera"],k:0},
+{c:"Umumiy bilim",q:"Suvning kimyoviy formulasi qaysi?",a:["H₂O","CO₂","O₂","NaCl"],k:0},
+{c:"Umumiy bilim",q:"O‘zbekiston bayrog‘ida nechta asosiy rang bor?",a:["4","3","5","2"],k:0},
+{c:"Umumiy bilim",q:"Dunyodagi eng katta okean qaysi?",a:["Tinch okeani","Atlantika okeani","Hind okeani","Shimoliy Muz okeani"],k:0},
+{c:"Umumiy bilim",q:"Odam nafas olish uchun asosan qaysi gazdan foydalanadi?",a:["Kislorod","Azot","Karbonat angidrid","Vodorod"],k:0},
+{c:"Umumiy bilim",q:"Haftaning birinchi kuni qaysi?",a:["Dushanba","Juma","Yakshanba","Shanba"],k:0},
+{c:"Umumiy bilim",q:"O‘zbekiston qaysi qit'ada joylashgan?",a:["Osiyo","Yevropa","Afrika","Avstraliya"],k:0},
+{c:"Umumiy bilim",q:"Eng katta quruqlik hayvoni qaysi?",a:["Afrika fili","Sher","Jirafa","Ayiq"],k:0},
+{c:"Umumiy bilim",q:"O‘simliklar fotosintez jarayonida nimani yutadi?",a:["Karbonat angidrid","Kislorod","Vodorod","Geliy"],k:0},
+{c:"Umumiy bilim",q:"Suv normal atmosfera bosimida necha °C da qaynaydi?",a:["100°C","0°C","50°C","90°C"],k:0},
+{c:"Umumiy bilim",q:"O‘zbekistonning milliy valyutasi nima?",a:["So‘m","Tenge","Rubl","Dollar"],k:0},
+{c:"Umumiy bilim",q:"Inson tanasida qonni haydaydigan a'zo qaysi?",a:["Yurak","O‘pka","Jigar","Buyrak"],k:0},
+{c:"Umumiy bilim",q:"Yer Quyosh atrofini taxminan qancha vaqtda aylanib chiqadi?",a:["1 yilda","1 oyda","1 kunda","10 yilda"],k:0},
+{c:"Umumiy bilim",q:"Dunyodagi eng baland tog‘ cho‘qqisi qaysi?",a:["Everest","Kilimanjaro","Elbrus","Mont-Blan"],k:0},
+{c:"Umumiy bilim",q:"O‘zbekiston mustaqillik kuni qachon nishonlanadi?",a:["1-sentabr","8-dekabr","21-mart","9-may"],k:0},
+{c:"Umumiy bilim",q:"Kompas asosan nimani aniqlashga yordam beradi?",a:["Yo‘nalishni","Haroratni","Tezlikni","Vaqtni"],k:0},
+{c:"Al-Xorazmiy va tarix",q:"Muhammad al-Xorazmiy qaysi sohalarga katta hissa qo‘shgan?",a:["Matematika va astronomiya","Faqat musiqa","Faqat rassomlik","Faqat sport"],k:0},
+{c:"Al-Xorazmiy va tarix",q:"«Algoritm» atamasi kimning nomi bilan bog‘liq?",a:["Al-Xorazmiy","Aristotel","Beruniy","Ibn Sino"],k:0},
+{c:"Al-Xorazmiy va tarix",q:"Al-Xorazmiy nomi qaysi hudud nomi bilan bog‘liq?",a:["Xorazm","Farg‘ona","Zarafshon","Qashqadaryo"],k:0},
+{c:"Al-Xorazmiy va tarix",q:"Al-Xorazmiy qaysi tarixiy ilmiy markazda faoliyat yuritgan?",a:["Bag‘doddagi Bayt ul-hikma","Afina akademiyasi","Rim senati","Buxoro madrasasi"],k:0},
+{c:"Al-Xorazmiy va tarix",q:"Algebra fanining rivojiga katta hissa qo‘shgan olim kim?",a:["Muhammad al-Xorazmiy","Amir Temur","Alisher Navoiy","Zahiriddin Bobur"],k:0},
+{c:"Al-Xorazmiy va tarix",q:"Al-Xorazmiy qaysi asrda yashab ijod qilgan?",a:["IX asr","V asr","XIII asr","XVII asr"],k:0},
+{c:"Al-Xorazmiy va tarix",q:"O‘zbekiston qaysi mintaqada joylashgan?",a:["Markaziy Osiyo","Janubiy Amerika","Shimoliy Afrika","G‘arbiy Yevropa"],k:0},
+{c:"Al-Xorazmiy va tarix",q:"«Al-jabr» so‘zi qaysi fan nomida saqlanib qolgan?",a:["Algebra","Geografiya","Biologiya","Kimyo"],k:0},
+{c:"Al-Xorazmiy va tarix",q:"Mirzo Ulug‘bek asosan qaysi fan bilan mashhur?",a:["Astronomiya","Botanika","Tibbiyot","Arxitektura"],k:0},
+{c:"Al-Xorazmiy va tarix",q:"Abu Ali ibn Sino qaysi sohada mashhur alloma?",a:["Tibbiyot","Dengizchilik","Rassomlik","Musiqa"],k:0},
+{c:"Raqamli savodxonlik",q:"Shubhali havolani olganingizda nima qilish xavfsizroq?",a:["Ochmasdan, manbasini tekshirish","Darhol bosish","Parolni kiritish","Barchaga yuborish"],k:0},
+{c:"Raqamli savodxonlik",q:"Ikki bosqichli tasdiqlash nima uchun kerak?",a:["Hisob xavfsizligini kuchaytirish","Internetni tezlatish","Ekranni kattalashtirish","Faylni siqish"],k:0},
+{c:"Raqamli savodxonlik",q:"Bulutli saqlash xizmati nima imkonini beradi?",a:["Fayllarni internet orqali saqlash va ulashish","Faqat kompyuterni ta'mirlash","Monitorni boshqarish","Elektrni tejash"],k:0},
+{c:"Raqamli savodxonlik",q:"Onlayn muloqotda odobli bo‘lish nimani anglatadi?",a:["Boshqalarga hurmat bilan yozish","Haqorat qilish","Shaxsiy ma'lumotni tarqatish","Spam yuborish"],k:0},
+{c:"Raqamli savodxonlik",q:"Zaxira nusxa (backup) nima uchun kerak?",a:["Ma'lumot yo‘qolsa tiklash uchun","Kompyuterni tezlatish uchun","Parolni hammaga ko‘rsatish uchun","Ekranni tozalash uchun"],k:0},
+{c:"Raqamli savodxonlik",q:"Qaysi ma'lumotni internetda begonalarga yubormaslik kerak?",a:["Parol va maxfiy kodlar","Ochiq dars jadvali","Umumiy maqola havolasi","Ommaviy yangilik"],k:0},
+{c:"Raqamli savodxonlik",q:"Qidiruv tizimi nima qiladi?",a:["Internetdan ma'lumot topishga yordam beradi","Kompyuterni sovitadi","Rasmni chop etadi","Elektr ishlab chiqaradi"],k:0},
+{c:"Raqamli savodxonlik",q:"Dasturiy ta'minotni qayerdan yuklash xavfsizroq?",a:["Rasmiy yoki ishonchli manbadan","Noma'lum havolalardan","Tasodifiy reklamalardan","Spam xabarlardan"],k:0},
+{c:"Raqamli savodxonlik",q:"Onlayn ma'lumotdan foydalanganda nima qilish to‘g‘ri?",a:["Manbani tekshirish va ko‘rsatish","Muallifni yashirish","Har narsaga ishonish","Tekshirmasdan tarqatish"],k:0},
+{c:"Raqamli savodxonlik",q:"Kompyuterda nusxa olish uchun keng tarqalgan tugmalar birikmasi qaysi?",a:["Ctrl + C","Ctrl + V","Ctrl + Z","Ctrl + P"],k:0}
+];
+
+// Har bir savolning javob variantlarini aralashtiramiz va to‘g‘ri javob indeksini yangilaymiz.
+const $ = id => document.getElementById(id);
+let questions=[], index=0, score=0, locked=false, player="";
+const today = new Date().toLocaleDateString("sv-SE");
+const historyKey = "axv_seen_questions_v1";
+function getHistory(){try{return JSON.parse(localStorage.getItem(historyKey)||"{}")}catch(e){return {}}}
+function chooseQuestions(){
+ const history=getHistory();
+ let seen=history[today]||[];
+ const yesterdayDate=new Date();yesterdayDate.setDate(yesterdayDate.getDate()-1);
+ const yesterday=yesterdayDate.toLocaleDateString("sv-SE");
+ const yesterdaySeen=history[yesterday]||[];
+ // Bugungi va kechagi testlarda tushgan savollar bugun qayta tanlanmaydi.
+ let pool=BANK.map((q,i)=>({...q,id:i})).filter(q=>!seen.includes(q.id)&&!yesterdaySeen.includes(q.id));
+ // Bir kunda ko‘p urinish bo‘lsa, bugungi eski savollar qaytishi mumkin, ammo kechagi savollar chetda qoladi.
+ if(pool.length<25)pool=BANK.map((q,i)=>({...q,id:i})).filter(q=>!yesterdaySeen.includes(q.id));
+ for(let i=pool.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ const chosen=pool.slice(0,25);
+ history[today]=[...seen,...chosen.map(q=>q.id)];
+ // Eski kunlar tarixini 7 kun bilan cheklaymiz.
+ Object.keys(history).sort().slice(0,Math.max(0,Object.keys(history).length-7)).forEach(k=>delete history[k]);
+ try{localStorage.setItem(historyKey,JSON.stringify(history))}catch(e){}
+ return chosen.map(q=>{
+  const opts=q.a.map((v,i)=>({v,correct:i===q.k}));
+  for(let i=opts.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+  return {...q,opts,answer:opts.findIndex(o=>o.correct)};
+ });
+}
+function show(section){["start","quiz","result"].forEach(id=>$(id).classList.toggle("hidden",id!==section));}
+function start(){
+ player=$("studentName").value.trim();
+ if(!player){$("studentName").focus();$("studentName").style.borderColor="var(--red)";return}
+ $("studentName").style.borderColor="";
+ questions=chooseQuestions();index=0;score=0;locked=false;
+ $("playerName").textContent=player;show("quiz");renderQuestion();
+}
+function renderQuestion(){
+ const q=questions[index];locked=false;
+ $("counter").textContent=`${index+1} / 25`;
+ $("progress").style.width=`${(index/25)*100}%`;
+ $("category").textContent=q.c;
+ $("question").textContent=q.q;
+ $("answers").innerHTML="";
+ $("feedback").textContent="";
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=index===24?"Natijani ko‘rish":"Keyingi savol →";
+ q.opts.forEach((o,i)=>{
+  const btn=document.createElement("button");btn.className="answer";
+  const letter=document.createElement("span");letter.className="letter";letter.textContent=["A","B","C","D"][i];
+  const text=document.createElement("span");text.textContent=o.v;
+  btn.append(letter,text);btn.addEventListener("click",()=>selectAnswer(i));$("answers").append(btn);
+ });
+}
+function selectAnswer(i){
+ if(locked)return;locked=true;
+ const q=questions[index],buttons=[...$("answers").children],correct=q.answer;
+ buttons.forEach((b,j)=>{b.disabled=true;if(j===correct)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});
+ if(i===correct){score++;$("feedback").textContent="✓ To‘g‘ri javob! Barakalla.";$("feedback").style.color="var(--green)"}
+ else{$("feedback").textContent="To‘g‘ri javob: "+q.opts[correct].v;$("feedback").style.color="var(--red)"}
+ $("nextBtn").disabled=false;$("progress").style.width=`${((index+1)/25)*100}%`;
+}
+function next(){
+ if(!locked)return;
+ if(index<24){index++;renderQuestion()}else finish();
+}
+function finish(){
+ show("result");const pct=Math.round(score/25*100);
+ $("score").textContent=pct+"%";$("correctCount").textContent=score;$("wrongCount").textContent=25-score;
+ $("resultGreeting").textContent=`${player}, testni yakunlaganingiz bilan tabriklaymiz!`;
+ $("resultMessage").textContent=pct>=80?"Ajoyib natija! Bilim va izlanishda davom eting.":pct>=60?"Yaxshi natija! Yana mashq qilsangiz, yanada yuqori natijaga erishasiz.":"Harakatni davom ettiring — har bir urinish yangi bilim beradi!";
+}
+$("startBtn").addEventListener("click",start);
+$("studentName").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
+$("nextBtn").addEventListener("click",next);
+$("quitBtn").addEventListener("click",()=>{if(confirm("Testni tugatmasdan chiqmoqchimisiz?"))show("start")});
+$("againBtn").addEventListener("click",()=>{show("start");$("studentName").focus()});
+</script>
+</body>
+</html>
